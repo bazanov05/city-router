@@ -61,7 +61,7 @@ class Graph:
         Night time is calculated as 75% of the afternoon time.
         Raises KeyError if the edge does not exist.
         """
-        if node_u not in self._adjacency[node_v]:
+        if node_v not in self._adjacency or node_u not in self._adjacency[node_v]:
             raise KeyError(f"No edge between nodes {node_u} and {node_v}")
 
         weights = self._adjacency[node_u][node_v]
