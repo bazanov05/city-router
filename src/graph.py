@@ -26,7 +26,11 @@ class Graph:
     def neighbours(self, node_id: int) -> dict:
         """
         Returns the adjacency dict for a given node.
+        If the given node is not in the dict - returns empty dict.
         """
+        if node_id not in self._adjacency:
+            return {}
+
         return self._adjacency[node_id]
 
     def nodes(self) -> list:
