@@ -34,3 +34,10 @@ class Graph:
         Returns a list of all node IDs in the graph.
         """
         return list(self._adjacency.keys())
+
+    def __len__(self):
+        """
+        Returns the length of the graph,
+        will be used in loops in the future.
+        """
+        return len(self._adjacency)
