@@ -1,3 +1,6 @@
+from src.time_of_day import TimeOfDay
+
+
 class Graph:
     def __init__(self):
         self._adjacency = {}
@@ -51,3 +54,24 @@ class Graph:
         Allows using the 'in' operator to check if a node exists in the graph.
         """
         return node_id in self._adjacency
+
+    def get_weight(self, node_u, node_v, time_period: TimeOfDay) -> float:
+        """
+        Returns the travel time between two connected nodes for a specific time of day.
+        Night time is calculated as 75% of the afternoon time.
+        Raises KeyError if the edge does not exist.
+        """
+        if node_u not in self._adjacency[node_v]:
+            raise KeyError(f"No edge between nodes {node_u} and {node_v}")
+
+        weights = self._adjacency[node_u][node_v]
+
+        match(time_period):
+            case TimeOfDay.RANO:
+                return weights["czas_rano"]
+            case TimeOfDay.POPOLUDNIE:
+                return weights["czas_popoludnie"]
+            case TimeOfDay.WIECZOR:
+                return weights["czas_wieczor"]
+            case TimeOfDay.NOC:
+                return weights["czas_popoludnie"] * 0.75
