@@ -39,9 +39,15 @@ class Graph:
         """
         return list(self._adjacency.keys())
 
-    def __len__(self):
+    def __len__(self)  -> int:
         """
         Returns the length of the graph,
         will be used in loops in the future.
         """
         return len(self._adjacency)
+
+    def __contains__(self, node_id: int) -> bool:
+        """
+        Allows using the 'in' operator to check if a node exists in the graph.
+        """
+        return node_id in self._adjacency
