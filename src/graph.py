@@ -26,15 +26,15 @@ class Graph:
         self._adjacency[node1_id][node2_id] = weights
         self._adjacency[node2_id][node1_id] = weights
 
-    def neighbours(self, node_id: int) -> dict:
+    def neighbours(self, node_id: int) -> list:
         """
-        Returns the adjacency dict for a given node.
-        If the given node is not in the dict - returns empty dict.
+        Returns the adjacency list for a given node.
+        If the given node is not in the dict - returns empty list.
         """
         if node_id not in self._adjacency:
-            return {}
+            return []
 
-        return self._adjacency[node_id]
+        return list(self._adjacency[node_id].keys())
 
     def nodes(self) -> list:
         """
@@ -42,7 +42,7 @@ class Graph:
         """
         return list(self._adjacency.keys())
 
-    def __len__(self)  -> int:
+    def __len__(self) -> int:
         """
         Returns the length of the graph,
         will be used in loops in the future.
