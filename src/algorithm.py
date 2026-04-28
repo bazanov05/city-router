@@ -1,6 +1,7 @@
 from src.graph import Graph
 from src.time_of_day import TimeOfDay
 from heapq import heappop, heappush
+from src.union_find import UnionFind
 
 
 class Dijkstra:
@@ -77,3 +78,44 @@ class Dijkstra:
         path.append(start)
         path.reverse()
         return path
+
+
+class Kruskal:
+    """
+    Implements Kruskal's algorithm to find the Minimum Spanning Tree (MST)
+    or Minimum Spanning Forest of a weighted undirected graph.
+    """
+    def __init__(self, graph: Graph):
+        """
+        Initializes the Kruskal solver with a specific graph instance.
+        """
+        self._graph = graph
+
+    def find_mst(self, time_of_day: TimeOfDay) -> list:
+        """
+        Finds the Minimum Spanning Tree (or Forest) using Kruskal's algorithm.
+        Returns a list of tuples: (distance, node1, node2).
+        """
+        all_edges = set()
+        minimal_set_of_edges = []
+        union_find = UnionFind(nodes=self._graph.nodes())
+
+        # collect unique edges
+        for node in self._graph.nodes():
+            for neigbour in self._graph.neighbours(node_id=node):
+                distance = self._graph.get_weight(node_u=node, node_v=neigbour, time_period=time_of_day)
+
+                # normalise edge to aviod duplicates in set
+                u, v = min(node, neigbour), max(node, neigbour)
+                if (distance, u, v) not in all_edges:
+                    all_edges.add((distance, u, v))
+
+        sorted_edges = sorted(all_edges)
+
+        for edge in sorted_edges:
+            distance, node1, node2 = edge
+            if union_find.union(node1, node2):
+                # if union() returns true, it means that this route will not create a cycle
+                minimal_set_of_edges.append(edge)
+
+        return minimal_set_of_edges
