@@ -12,7 +12,7 @@ class UnionFind:
         # at the beginign each tree has 0 height
         self._ranks = {node: 0 for node in nodes}
 
-    def find(self, node: int) -> int:
+    def _find(self, node: int) -> int:
         """
         Recursively finds the representative of a group
         using Path Compression - root becomes the direct parent of the node.
@@ -20,7 +20,7 @@ class UnionFind:
         """
         # if the node is not it's own root - look further
         if self._parents[node] != node:
-            self._parents[node] = self.find(self._parents[node])
+            self._parents[node] = self._find(self._parents[node])
         return self._parents[node]
 
     def union(self, node1: int, node2: int) -> bool:
@@ -29,8 +29,8 @@ class UnionFind:
         Returns True if groups were joined.
         Returns False if they were already in the same group (cycle detected).
         """
-        node1_root = self.find(node1)
-        node2_root = self.find(node2)
+        node1_root = self._find(node1)
+        node2_root = self._find(node2)
 
         # if nodes are in the same group - there is a path between them
         # so making a direct route between them would make a cycle
